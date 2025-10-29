@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luminarapijune25/services/apiService.dart';
 import 'package:luminarapijune25/services/userservice.dart';
+import 'package:luminarapijune25/views/addproduct.dart';
 
 import '../models/productsall/Data.dart';
 
@@ -31,6 +32,11 @@ class _HomeState extends State<Home> {
     return Scaffold(
       appBar: AppBar(title: Text("Product List"),),
       body: _body(),
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (BuildContext context) {
+          return Productsaddpage();
+        }));
+      },child: Text("Add"),),
     );
   }
  Widget _body(){
